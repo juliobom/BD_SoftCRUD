@@ -1,79 +1,61 @@
-# Feedback 360
+# Cadastro de Usuários e Feedback (BD_SoftCRUD)
 
-Sistema de feedback com fatos, plano de ação e relatórios. Node.js + Express + PostgreSQL.
+Versão simplificada do projeto da faculdade de Banco de Dados com Node.js, Express e PostgreSQL.
 
 ## Requisitos
 
 - Node.js 20 ou superior
-- PostgreSQL rodando (pode ser gerenciado pelo pgAdmin)
+- PostgreSQL rodando (via pgAdmin ou `psql`)
 
-## Como rodar
+## 1. Criar a base de dados previamente
 
-1. Crie o banco no pgAdmin (ou no psql):
+Antes de iniciar o servidor, crie o banco de dados no PostgreSQL (no pgAdmin ou no `psql`) com o mesmo nome definido em `.env` (`feedback360`):
 
-   ```sql
-   CREATE DATABASE feedback360;
-   ```
+```sql
+CREATE DATABASE feedback360;
+```
 
- 2. Instale as dependências:
+> As tabelas (`usuarios` e `feedback`) definidas em `sql/schema.sql` **não precisam** ser criadas manualmente — elas são criadas automaticamente ao iniciar o servidor.
 
-   ```
-   npm install express
-   npm install pg
-   npm install dotenv
-   npm install cors
-   ```
+## 2. Conferir o `.env`
 
-3. Confira o `.env` com os dados do seu PostgreSQL:
+Verifique se os dados de acesso ao seu PostgreSQL estão corretos no arquivo `.env`:
 
-   ```
-   DB_HOST=localhost
-   DB_PORT=5432
-   DB_NAME=feedback360
-   DB_USER=postgres
-   DB_PASSWORD=postgres
+```env
+DB_HOST=localhost
+DB_PORT=5432
+DB_NAME=feedback360
+DB_USER=postgres
+DB_PASSWORD=postgres
 
-   PORT=3000
-   ```
+PORT=3000
+```
 
-4. Dependências:
+## 3. Instalar dependências e iniciar
 
-   `cors: 2.8.6`
-   `dotenv: 18.0.10`
-   `express: 5.3.0`
-   `pg: 8.23.1`
+Na pasta do projeto, execute:
 
- 5. Inicie:
+```bash
+npm install
+npm start
+```
 
-   `npm start`
+Depois, acesse `http://localhost:3000`.
 
-   Ao iniciar, as tabelas são criadas automaticamente. Acesse http://localhost:3000
-
-## Comandos
+### Comandos disponíveis
 
 | Comando | O que faz |
 |---|---|
-| `npm start` | Inicia o servidor e cria as tabelas, se ainda não existirem |
-| `npm run dev` | Igual ao `start`, mas reinicia ao salvar um arquivo |
-| `npm run db:seed` | Insere os dados de exemplo |
-| `npm run db:seed:limpar` | Apaga apenas os dados de exemplo |
+| `npm start` | Inicia o servidor (`node src/app.js`) e cria as tabelas, se ainda não existirem |
+| `npm run dev` | Inicia com recarregamento automático (`node --watch src/app.js`) ao salvar arquivos |
 
-## Estrutura
+## Estrutura do projeto
 
+```text
+sql/schema.sql         tabelas usuarios e feedback
+src/app.js             servidor Express, queries SQL e rotas /api/usuarios e /api/feedbacks
+src/db/pool.js         conexão com o PostgreSQL
+src/db/tabelas.js      executa sql/schema.sql ao iniciar
+frontend/index.html    tela do CRUD de usuários e feedbacks
+frontend/js/index.js   chamadas fetch para /api/usuarios e /api/feedbacks
 ```
-sql/schema.sql         tabelas, view e função de visibilidade
-sql/seed.sql           dados de exemplo
-sql/limpar-seed.sql    remove os dados de exemplo
-src/app.js             servidor
-src/db/pool.js         conexão com o banco
-src/regras.js          regras de negócio (RN01 a RN10)
-src/routes/            rotas da API
-frontend/              telas
-```
-
-## Referências
-
-- node-postgres (pool): https://node-postgres.com/apis/pool
-- Express: https://expressjs.com/en/5x/starter/installing/
-- CORS: https://expressjs.com/pt-br/resources/middleware/cors/
-- Cadas_User: https://github.com/juliobom/Cadas_User

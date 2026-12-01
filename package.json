@@ -5,9 +5,7 @@
   "main": "src/app.js",
   "scripts": {
     "start": "node src/app.js",
-    "dev": "node --watch src/app.js",
-    "db:seed": "node src/db/seed.js sql/seed.sql",
-    "db:seed:limpar": "node src/db/seed.js sql/limpar-seed.sql"
+    "dev": "node --watch src/app.js"
   },
   "repository": {
     "type": "git",
