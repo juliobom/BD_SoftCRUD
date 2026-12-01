@@ -18,7 +18,6 @@ Sistema de feedback com fatos, plano de ação e relatórios. Node.js + Express 
  2. Instale as dependências:
 
    ```
-   npm init
    npm install express
    npm install pg
    npm install dotenv
