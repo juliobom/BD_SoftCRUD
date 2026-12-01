@@ -15,6 +15,16 @@ Sistema de feedback com fatos, plano de ação e relatórios. Node.js + Express 
    CREATE DATABASE feedback360;
    ```
 
+ 2. Instale as dependências:
+
+   ```
+   npm init
+   npm install express
+   npm install pg
+   npm install dotenv
+   npm install cors
+   ```
+
 2. Confira o `.env` com os dados do seu PostgreSQL:
 
    ```
@@ -27,13 +37,17 @@ Sistema de feedback com fatos, plano de ação e relatórios. Node.js + Express 
    PORT=3000
    ```
 
-3. Instale as dependências e inicie:
+3. Dependencias:
 
-   ```
-   npm install
-   npm start
-   ```
+   `cors: 2.8.6`
+   `dotenv: 18.0.10`
+   `express: 5.3.0`
+   `pg: 8.23.1`
 
+ 4. Inicie:
+
+   `npm start`
+ 
    Ao iniciar, as tabelas são criadas automaticamente. Acesse http://localhost:3000
 
 ## Comandos
