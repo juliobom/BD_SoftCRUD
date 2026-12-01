@@ -146,6 +146,8 @@ const API_URL = 'http://localhost:3000/api/usuarios';
         status_conta: dados.get('formstatus')
       };
 
+      console.log('usuario cadastrado: ',user); //Teste de captura do formulario
+
       const emEdicao = editandoId !== null;
       const url = emEdicao ? `${API_URL}/${editandoId}` : API_URL;
       const metodo = emEdicao ? 'PUT' : 'POST';
