@@ -25,7 +25,7 @@ Sistema de feedback com fatos, plano de ação e relatórios. Node.js + Express 
    npm install cors
    ```
 
-2. Confira o `.env` com os dados do seu PostgreSQL:
+3. Confira o `.env` com os dados do seu PostgreSQL:
 
    ```
    DB_HOST=localhost
@@ -37,17 +37,17 @@ Sistema de feedback com fatos, plano de ação e relatórios. Node.js + Express 
    PORT=3000
    ```
 
-3. Dependencias:
+4. Dependências:
 
    `cors: 2.8.6`
    `dotenv: 18.0.10`
    `express: 5.3.0`
    `pg: 8.23.1`
 
- 4. Inicie:
+ 5. Inicie:
 
    `npm start`
- 
+
    Ao iniciar, as tabelas são criadas automaticamente. Acesse http://localhost:3000
 
 ## Comandos
@@ -77,3 +77,4 @@ frontend/              telas
 - node-postgres (pool): https://node-postgres.com/apis/pool
 - Express: https://expressjs.com/en/5x/starter/installing/
 - CORS: https://expressjs.com/pt-br/resources/middleware/cors/
+- Cadas_User: https://github.com/juliobom/Cadas_User
